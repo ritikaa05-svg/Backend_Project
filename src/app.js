@@ -31,9 +31,24 @@ app.get("/notes", (req, res) => {
 app.delete("/notes/:index", (req, res) => {
     const index = parseInt(req.params.index);
     delete notes[index];
+
     res.json({
         message: "Note deleted successfully",
         notes: notes
     });
 });
+
+app.patch("/notes/:index", (req, res) => {
+    const index = parseInt(req.params.index);
+    const description = req.body.description;
+
+    notes[index].description = description;
+
+    res.json({
+        message: "Note updated successfully",
+        notes: notes
+    });
+});
+
+
 module.exports = app;
