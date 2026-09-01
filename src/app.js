@@ -28,4 +28,12 @@ app.get("/notes", (req, res) => {
     });
 });
 
+app.delete("/notes/:index", (req, res) => {
+    const index = parseInt(req.params.index);
+    delete notes[index];
+    res.json({
+        message: "Note deleted successfully",
+        notes: notes
+    });
+});
 module.exports = app;
