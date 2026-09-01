@@ -1,4 +1,4 @@
-//server creation
+// server creation
 const express = require("express");
 
 const app = express();
@@ -8,13 +8,23 @@ const notes = [];
 // Middleware
 app.use(express.json());
 
-// Route
+// POST /notes
 app.post("/notes", (req, res) => {
     console.log(req.body);
 
-    res.json({
-        message: "Note received",
+    notes.push(req.body);
+
+    res.status(201).json({
+        message: "Note created successfully",
         data: req.body
+    });
+});
+
+// GET /notes
+app.get("/notes", (req, res) => {
+    res.json({
+        message: "Notes retrieved successfully",
+        notes: notes
     });
 });
 
