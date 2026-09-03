@@ -28,6 +28,7 @@ app.get("/notes", (req, res) => {
     });
 });
 
+// delete /notes/:index
 app.delete("/notes/:index", (req, res) => {
     const index = parseInt(req.params.index);
     delete notes[index];
@@ -38,6 +39,7 @@ app.delete("/notes/:index", (req, res) => {
     });
 });
 
+// patch /notes/:index
 app.patch("/notes/:index", (req, res) => {
     const index = parseInt(req.params.index);
     const description = req.body.description;
