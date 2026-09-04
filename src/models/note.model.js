@@ -10,3 +10,7 @@ const noteSchema = new mongoose.Schema({
         required: true
     }
 });
+
+const noteModel = mongoose.model('Note', noteSchema);
+
+module.exports = noteModel;
