@@ -24,7 +24,7 @@ app.get('/notes', async (req, res) => {
 
 app.delete('/notes/:id', async (req, res) => {
     const noteId = req.params.id;
-    await noteModel.findByIdAndDelete(noteId);
+    await noteModel.findOneAndDelete({ _id: noteId });
     res.status(200).json({ message: 'Note deleted successfully' });
 });
 module.exports = app;
