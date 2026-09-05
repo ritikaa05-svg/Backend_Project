@@ -27,4 +27,11 @@ app.delete('/notes/:id', async (req, res) => {
     await noteModel.findOneAndDelete({ _id: noteId });
     res.status(200).json({ message: 'Note deleted successfully' });
 });
+
+app.patch('/notes/:id', async (req, res) => {
+    const noteId = req.params.id;
+    const description = req.body.description;
+    await noteModel.findOneAndUpdate({ _id: noteId }, { description: description });
+    res.status(200).json({ message: 'Note updated successfully' }); 
+});
 module.exports = app;
