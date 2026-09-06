@@ -15,9 +15,10 @@ const upload = multer({ storage: storage });
 
 app.use(express.json());
 
-app.post('/create-posts', async (req, res) => {
+app.post('/create-posts',upload.single('image'), async (req, res) => {
 
     console.log(req.body);
+    console.log(req.file);
 })
 
 module.exports = app;
