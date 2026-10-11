@@ -1,5 +1,5 @@
 {
-  "name": "complete-backend",
+  "name": "backend_project",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -19,8 +19,6 @@
   },
   "homepage": "https://github.com/ritikaa05-svg/Backend_Project#readme",
   "dependencies": {
-    "express": "^5.2.1",
-    "mongoose": "^9.9.5",
-    "multer": "^2.3.0"
+    "express": "^5.3.0"
   }
 }
