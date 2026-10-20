@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 async function connectDB() {
   try {
-    await mongoose.connect('mongodb://localhost:27017/mydatabase', {
+    await mongoose.connect('mongodb+srv://Ritika:Avbgu2Uml3ziXb4A@backend.4iv4eqd.mongodb.net/kunwar', {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
