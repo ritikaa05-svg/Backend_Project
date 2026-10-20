@@ -1,16 +1,10 @@
 const mongoose = require('mongoose');
 
 async function connectDB() {
-  try {
-    await mongoose.connect('mongodb://localhost:27017/mydatabase', {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-    console.log('Connected to MongoDB');
-  } catch (error) {
-    console.error('Error connecting to MongoDB:', error);
-    process.exit(1);
-  }
-}
+
+    await mongoose.connect('mongodb+srv://Ritika:Avbgu2Uml3ziXb4A@backend.4iv4eqd.mongodb.net/kunwar')
+    
+    console.log('MongoDB connected')
+    }
 
 module.exports = connectDB;
