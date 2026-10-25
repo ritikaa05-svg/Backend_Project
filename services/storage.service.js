@@ -1,19 +1,34 @@
 const ImageKit = require('@imagekit/nodejs');
-const imagekit = new ImageKit({
 
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY
-})
+let imagekit;
 
-async function uploadFile(buffer) {
+function getImageKitClient() {
+    const privateKey = process.env.IMAGEKIT_PRIVATE_KEY?.trim();
 
-    console.log(buffer);
+    if (!privateKey) {
+        throw new Error('IMAGEKIT_PRIVATE_KEY is missing. Add your ImageKit private key to .env and restart the server.');
+    }
 
-    const result = await imagekit.files.upload({
+    if (!privateKey.startsWith('private_')) {
+        throw new Error('IMAGEKIT_PRIVATE_KEY does not look like an ImageKit private key. Use the private key from your ImageKit dashboard.');
+    }
+
+    if (!imagekit) {
+        imagekit = new ImageKit({ privateKey });
+    }
+
+    return imagekit;
+}
+
+async function uploadFile(buffer, fileName) {
+    const result = await getImageKitClient().files.upload({
         file: buffer.toString('base64'),
-        fileName: 'image.jpg',
-    })
+        fileName,
+    });
+
     return result;
 }
+
 module.exports = {
-    uploadFile
-}
+    uploadFile,
+};
