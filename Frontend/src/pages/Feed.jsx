@@ -1,11 +1,22 @@
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+
 const Feed = () => {
-  const posts = [
+  const [posts, setPosts] = useState([
     {
       _id: 1,
       image: 'https://via.placeholder.com/150',
       caption: 'This is a sample post',
     },
-  ];
+  ]);
+
+  useEffect(() => {
+    axios.get('http://localhost:3000/create-posts')
+      .then((response) => {
+        console.log(response.data);
+        setPosts(response.data);
+      });
+  }, []);
 
   return (
     <main className="feed-section">
