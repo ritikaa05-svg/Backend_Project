@@ -34,18 +34,14 @@ app.post('/create-posts', upload.single('image'), async (req, res) => {
     }
 });
 
-app.use((error, req, res, next) => {
-    if (error instanceof multer.MulterError) {
-        const status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
-        const message = status === 413
-            ? 'Image must be 25 MB or smaller.'
-            : 'Invalid image upload.';
+app.get('/create-posts', async (req, res) => {
 
-        return res.status(status).json({ message });
-    }
+    const posts = await Post.find();
 
-    console.error('Unhandled request error:', error);
-    return res.status(500).json({ message: 'Internal server error.' });
-});
+    return res.status(200).json({
+        message: 'Posts fetched successfully',
+        posts,
+    });
+ })
 
 module.exports = app;
