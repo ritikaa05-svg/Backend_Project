@@ -14,7 +14,7 @@ const Feed = () => {
     axios.get('http://localhost:3000/create-posts')
       .then((response) => {
         console.log(response.data);
-        setPosts(response.data);
+        setPosts(response.data.posts);
       });
   }, []);
 

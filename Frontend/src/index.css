@@ -132,6 +132,16 @@ body {
   line-height: 1.5;
 }
 
+.feed-error {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #b42318;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .create-post-section form {
     padding: 22px;
