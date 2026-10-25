@@ -91,8 +91,54 @@ body {
   outline-offset: 3px;
 }
 
+.feed-section {
+  width: min(100% - 40px, 720px);
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.feed-section h1 {
+  margin: 0 0 24px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+
+.feed-list {
+  display: grid;
+  gap: 20px;
+}
+
+.post {
+  overflow: hidden;
+  border: 1px solid #e2e7f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(23 32 51 / 8%);
+}
+
+.post img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  background: #e9edf5;
+}
+
+.post p,
+.feed-empty {
+  margin: 0;
+  padding: 18px 20px;
+  color: #34405a;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .create-post-section form {
     padding: 22px;
+  }
+
+  .feed-section {
+    width: min(100% - 28px, 720px);
+    padding: 24px 0;
   }
 }
