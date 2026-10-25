@@ -2,10 +2,17 @@ require('dotenv').config();
 const app = require('./src/app');
 const connectDB = require('./src/db/db');
 
-connectDB();
-
 const port = 3000;
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+async function startServer() {
+  await connectDB();
+
+  app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
+  });
+}
+
+startServer().catch((error) => {
+  console.error('Server startup failed:', error);
+  process.exitCode = 1;
 });
